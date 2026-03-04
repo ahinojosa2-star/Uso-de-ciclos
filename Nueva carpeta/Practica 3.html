@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+    margin: 0;
+    background-image: url("foto.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #007acc;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        input[type="number"] {
+            padding: 5px;
+            margin-right: 5px;
+        }
+        button {
+            padding: 5px 10px;
+            background: #007acc;
+            color: #fff;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #005fa3;
+        }
+        div {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+    <h2>Sumatoria</h2>
+    <label>Ingresa un número:</label>
+    <input type="number" id="numeroSumatoria">
+    <button onclick="calcularSumatoria()">Calcular</button>
+    <div id="resultadoSumatoria"></div>
+ <script>
+        function calcularSumatoria() {
+            let n = parseInt(document.getElementById("numeroSumatoria").value);
+            let suma = 0;
+            for (let i = 1; i <= n; i++) {
+                suma = suma + i;
+            }
+            document.getElementById("resultadoSumatoria").innerHTML =
+                "La sumatoria desde 1 hasta " + n + " es: " + suma;
+        }
+    </script>
+    <h2>Factorial</h2>
+    <label>Ingresa un número:</label>
+    <input type="number" id="numeroFactorial">
+    <button onclick="calcularFactorial()">Calcular</button>
+    <div id="resultadoFactorial"></div>
+    
+    <script>
+        function calcularFactorial() {
+            let n = parseInt(document.getElementById("numeroFactorial").value);
+            let factorial = 1;
+
+            if (n === 0) {
+                factorial = 1;
+            } else {
+                for (let i = 1; i <= n; i++) {
+                    factorial = factorial * i;
+                }
+            }
+            document.getElementById("resultadoFactorial").innerHTML =
+                "El factorial de " + n + " es: " + factorial;
+        }
+    </script>
+    
+ <h2>Reto</h2>
+
+<label>Escribe un número</label>
+<input type="number" id="numero">
+<button onclick="calcular()">Calcular</button>
+<div id="res"></div>
+<script>
+function calcular(){
+    var dato = document.getElementById("numero").value;
+    var numero = Number(dato);
+    var res = document.getElementById("res");
+    res.innerHTML = "";
+    if(isNaN(numero)){
+        res.innerHTML = "Error: escribe un número";
+        return;
+    }
+    if(numero <= 0 || numero % 1 != 0){
+        res.innerHTML = "Error: debe ser entero positivo";
+        return;
+    }
+    var suma = 0;
+    for(var i = 1; i <= numero; i++){
+        res.innerHTML += i + " ";
+        suma = suma + i;
+    }
+    res.innerHTML += "<br>Suma: " + suma;
+
+    if(numero % 2 == 0){
+        res.innerHTML += "<br>Es par";
+    }else{
+        res.innerHTML += "<br>Es impar";
+    }
+}
+</script>
+</body>
+</html>
